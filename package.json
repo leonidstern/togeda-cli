@@ -1,0 +1,52 @@
+{
+  "name": "@leonidstern/togeda",
+  "version": "0.1.0",
+  "description": "Togeda's headless command line: make, edit, mix and bounce Togeda projects from a terminal or an AI agent, no app or window",
+  "type": "module",
+  "bin": {
+    "togeda": "togeda.mjs"
+  },
+  "files": [
+    "togeda.mjs",
+    "togeda-main.mjs",
+    "client.mjs",
+    "vendor/",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "optionalDependencies": {
+    "@leonidstern/togeda-darwin-arm64": "0.1.0",
+    "@leonidstern/togeda-linux-x64": "0.1.0",
+    "@leonidstern/togeda-linux-arm64": "0.1.0"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "togeda",
+    "daw",
+    "music",
+    "audio",
+    "agent",
+    "cli",
+    "headless",
+    "mix",
+    "midi"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leonidstern/togeda-cli.git"
+  },
+  "homepage": "https://togeda.app",
+  "bugs": "https://github.com/leonidstern/togeda-cli/issues",
+  "author": "leonidstern (https://github.com/LeonidStern)",
+  "license": "PolyForm-Small-Business-1.0.0",
+  "publishConfig": {
+    "access": "public"
+  }
+}
