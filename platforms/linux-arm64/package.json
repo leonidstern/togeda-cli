@@ -1,6 +1,6 @@
 {
   "name": "@leonidstern/togeda-linux-arm64",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "togeda's native tools for linux-arm64 (installed by @leonidstern/togeda)",
   "files": [
     "bin/",
