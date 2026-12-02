@@ -1,0 +1,123 @@
+# Third-party libraries
+
+`togeda` is built with these open-source Rust libraries, each under its own licence
+(their texts are at crates.io under each name):
+
+- adler2 2.0.1: 0BSD OR MIT OR Apache-2.0
+- ahash 0.8.12: MIT OR Apache-2.0
+- anyhow 1.0.104: MIT OR Apache-2.0
+- append-only-bytes 0.1.12: MIT
+- arbitrary 1.4.2: MIT OR Apache-2.0
+- archery 1.2.3: MIT
+- arrayvec 0.7.6: MIT OR Apache-2.0
+- arref 0.1.0: MIT
+- block-buffer 0.10.4: MIT OR Apache-2.0
+- bumpalo 3.20.3: MIT OR Apache-2.0
+- bytemuck 1.24.0: Zlib OR Apache-2.0 OR MIT
+- byteorder 1.5.0: Unlicense OR MIT
+- bytes 1.12.1: MIT
+- cfg-if 1.0.4: MIT OR Apache-2.0
+- cobs 0.3.0: MIT OR Apache-2.0
+- cpufeatures 0.2.17: MIT OR Apache-2.0
+- crc32fast 1.5.0: MIT OR Apache-2.0
+- crypto-common 0.1.6: MIT OR Apache-2.0
+- darling 0.20.11: MIT
+- darling_core 0.20.11: MIT
+- diff 0.1.13: MIT OR Apache-2.0
+- digest 0.10.7: MIT OR Apache-2.0
+- either 1.15.0: MIT OR Apache-2.0
+- ensure-cov 0.1.0: MIT OR Apache-2.0
+- equivalent 1.0.2: Apache-2.0 OR MIT
+- flate2 1.1.8: MIT OR Apache-2.0
+- fnv 1.0.7: Apache-2.0 / MIT
+- generic-array 0.14.7: MIT
+- generic-btree 0.10.8: MIT
+- getrandom 0.2.16: MIT OR Apache-2.0
+- getrandom 0.3.4: MIT OR Apache-2.0
+- hash32 0.2.1: MIT OR Apache-2.0
+- hash32 0.3.1: MIT OR Apache-2.0
+- hashbrown 0.16.1: MIT OR Apache-2.0
+- hashbrown 0.17.1: MIT OR Apache-2.0
+- heapless 0.7.17: MIT OR Apache-2.0
+- heapless 0.8.0: MIT OR Apache-2.0
+- heapless 0.9.2: MIT OR Apache-2.0
+- heck 0.4.1: MIT OR Apache-2.0
+- heck 0.5.0: MIT OR Apache-2.0
+- ident_case 1.0.1: MIT/Apache-2.0
+- imbl 7.0.2: MPL-2.0+
+- imbl-sized-chunks 0.2.0: MPL-2.0+
+- indexmap 2.14.2: Apache-2.0 OR MIT
+- itertools 0.11.0: MIT OR Apache-2.0
+- itertools 0.12.1: MIT OR Apache-2.0
+- itoa 1.0.18: MIT OR Apache-2.0
+- leb128 0.2.7: MIT OR Apache-2.0
+- libc 0.2.186: MIT OR Apache-2.0
+- libmimalloc-sys 0.1.49: MIT
+- lock_api 0.4.14: MIT OR Apache-2.0
+- log 0.4.29: MIT OR Apache-2.0
+- loro 1.19.1: MIT
+- loro-common 1.19.0: MIT
+- loro-delta 1.19.0: MIT
+- loro-internal 1.19.2: MIT
+- loro-kv-store 1.19.1: MIT
+- loro-rle 1.6.0: MIT
+- loro-thunderdome 0.6.2: MIT OR Apache-2.0
+- loro_fractional_index 1.18.0: MIT
+- lz4_flex 0.11.7: MIT
+- md5 0.7.0: Apache-2.0/MIT
+- memchr 2.8.3: Unlicense OR MIT
+- mimalloc 0.1.52: MIT
+- miniz_oxide 0.8.9: MIT OR Zlib OR Apache-2.0
+- nonmax 0.5.5: MIT OR Apache-2.0
+- num 0.4.3: MIT OR Apache-2.0
+- num-bigint 0.4.8: MIT OR Apache-2.0
+- num-complex 0.4.6: MIT OR Apache-2.0
+- num-integer 0.1.46: MIT OR Apache-2.0
+- num-iter 0.1.45: MIT OR Apache-2.0
+- num-rational 0.4.2: MIT OR Apache-2.0
+- num-traits 0.2.19: MIT OR Apache-2.0
+- once_cell 1.21.4: MIT OR Apache-2.0
+- parking_lot 0.12.5: MIT OR Apache-2.0
+- parking_lot_core 0.9.12: MIT OR Apache-2.0
+- pin-project-lite 0.2.16: Apache-2.0 OR MIT
+- postcard 1.2.0: MIT OR Apache-2.0
+- ppv-lite86 0.2.21: MIT OR Apache-2.0
+- pretty_assertions 1.4.1: MIT OR Apache-2.0
+- proc-macro2 1.0.107: MIT OR Apache-2.0
+- quick_cache 0.6.24: MIT
+- quote 1.0.47: MIT OR Apache-2.0
+- rand 0.8.6: MIT OR Apache-2.0
+- rand_chacha 0.3.1: MIT OR Apache-2.0
+- rand_core 0.6.4: MIT OR Apache-2.0
+- rand_core 0.9.3: MIT OR Apache-2.0
+- rand_xoshiro 0.7.0: MIT OR Apache-2.0
+- rustc-hash 2.1.3: Apache-2.0 OR MIT
+- safe_arch 0.7.4: Zlib OR Apache-2.0 OR MIT
+- scopeguard 1.2.0: MIT OR Apache-2.0
+- serde 1.0.229: MIT OR Apache-2.0
+- serde_columnar 0.3.14: MIT OR Apache-2.0
+- serde_core 1.0.229: MIT OR Apache-2.0
+- serde_json 1.0.154: MIT OR Apache-2.0
+- sha2 0.10.9: MIT OR Apache-2.0
+- simd-adler32 0.3.7: MIT
+- smallvec 1.16.1: MIT OR Apache-2.0
+- stable_deref_trait 1.2.1: MIT OR Apache-2.0
+- strsim 0.11.1: MIT
+- syn 1.0.109: MIT OR Apache-2.0
+- syn 2.0.117: MIT OR Apache-2.0
+- syn 3.0.3: MIT OR Apache-2.0
+- thiserror 1.0.69: MIT OR Apache-2.0
+- thiserror 2.0.21: MIT OR Apache-2.0
+- thread_local 1.1.10: MIT OR Apache-2.0
+- tracing 0.1.44: MIT
+- tracing-core 0.1.36: MIT
+- twox-hash 2.1.5: MIT
+- typenum 1.20.1: MIT OR Apache-2.0
+- unicode-ident 1.0.24: (MIT OR Apache-2.0) AND Unicode-3.0
+- wide 0.7.33: Zlib OR Apache-2.0 OR MIT
+- xxhash-rust 0.8.21: BSL-1.0
+- yansi 1.0.1: MIT OR Apache-2.0
+- zerocopy 0.8.27: BSD-2-Clause OR Apache-2.0 OR MIT
+- zip 2.6.1: MIT
+- zmij 1.0.23: MIT
+- zopfli 0.8.3: Apache-2.0

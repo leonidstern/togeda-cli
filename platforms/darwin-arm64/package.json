@@ -1,11 +1,12 @@
 {
   "name": "@leonidstern/togeda-darwin-arm64",
-  "version": "0.1.1",
-  "description": "togeda's native tools for darwin-arm64 (installed by @leonidstern/togeda)",
+  "version": "0.2.1",
+  "description": "togeda for darwin-arm64 (installed by @leonidstern/togeda)",
   "files": [
     "bin/",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "THIRD-PARTY.md"
   ],
   "os": [
     "darwin"

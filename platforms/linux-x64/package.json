@@ -1,11 +1,12 @@
 {
   "name": "@leonidstern/togeda-linux-x64",
-  "version": "0.1.1",
-  "description": "togeda's native tools for linux-x64 (installed by @leonidstern/togeda)",
+  "version": "0.2.1",
+  "description": "togeda for linux-x64 (installed by @leonidstern/togeda)",
   "files": [
     "bin/",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "THIRD-PARTY.md"
   ],
   "os": [
     "linux"

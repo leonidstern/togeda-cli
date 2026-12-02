@@ -1,31 +1,28 @@
 {
   "name": "@leonidstern/togeda",
-  "version": "0.1.1",
+  "version": "0.2.1",
   "description": "Togeda's headless command line: make, edit, mix and bounce Togeda projects from a terminal or an AI agent, no app or window",
-  "type": "module",
   "bin": {
-    "togeda": "togeda.mjs"
+    "togeda": "togeda.js"
   },
   "files": [
-    "togeda.mjs",
-    "togeda-main.mjs",
-    "client.mjs",
-    "vendor/",
+    "togeda.js",
     "SKILL.md",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "THIRD-PARTY.md"
   ],
   "optionalDependencies": {
-    "@leonidstern/togeda-darwin-arm64": "0.1.1",
-    "@leonidstern/togeda-linux-x64": "0.1.1",
-    "@leonidstern/togeda-linux-arm64": "0.1.1"
+    "@leonidstern/togeda-darwin-arm64": "0.2.1",
+    "@leonidstern/togeda-linux-x64": "0.2.1",
+    "@leonidstern/togeda-linux-arm64": "0.2.1"
   },
   "os": [
     "darwin",
     "linux"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=18"
   },
   "keywords": [
     "togeda",

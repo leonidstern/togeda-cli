@@ -8,11 +8,20 @@ description: Make or change music in a Togeda project with no screen, through th
 `togeda` edits a Togeda project's file directly, with the same project code
 the app uses, and saves at once. No app or window is needed; the person's
 open Togeda window brings your edits in by itself within about a second
-(a version is saved before each of your runs, so they can go back).
+(each run is one named step they can undo with Revert Last Agent Edit).
 
-Run it from the repo: `pnpm togeda <command> …` (or
-`node web/scripts/headless/togeda.mjs …`). `pnpm togeda help` lists every
-command; `pnpm togeda guide` prints this page.
+**Never copy a project to try something.** No new project, no copied folder,
+no "Song v2": offer a variant as an alternative inside the project
+(`togeda alt <p> new "Darker cut"`, then work on it with `--alt "Darker cut"`)
+or as variant scenes, and save a version first when you're about to change a
+lot (`togeda version <p> "Before drums"`). `new` refuses a name that looks
+like an existing project's copy.
+
+Run `togeda <command> …`: the Togeda app sets the command up when it starts
+(`~/.togeda/bin/togeda`; add that folder to your PATH or call it by its path),
+and `npm install -g @leonidstern/togeda` gives it on Linux and on Macs without
+the app. In the repo: `cargo run --release -p togeda-cli -- <command> …`.
+`togeda help` lists every command; `togeda guide` prints this page.
 
 **A project link** the person pastes (`togeda://project/<id>/<name>`, from
 Copy Link for Agent, or the project's `https://studio.togeda.app/p/<id>`)
@@ -32,9 +41,24 @@ headless on their Mac with one tool, this command line, and no web tools.
   Omnisphere's sound and effects: `fx <p> <track> patch|fxrack|effect <n> …`. Run it and quote its numbers; never answer from a
   guess, and never say togeda can't do something before `togeda help` and
   trying the command.
+- **The plan first.** `plan .` is the person's intent from the Plan row:
+  each section's vibe words and its tension (and phase), what changes at which bar, what
+  their words mean (Notes › Words), and bars locked from you (a run that
+  changes them is refused). Asks from the Plan row name their bars. Keep to
+  it; after a bounce, `check . --mix <wav>` writes what the mix did back to
+  the row. `words .` measures bars they marked "This Is What <word> Means"
+  and holds sections with that word to them; `taste words` says what Keep
+  and Revert taught per word asked.
 - **References:** a link the person gave or asked about: `taste add "<name>"
   <link> --on-request` fetches and measures it (their ask counts). A file:
   `music <file>`, `compare . <file> --deep`.
+- **The piece:** a comment made from a right-click points at a piece: some
+  notes, a whole track, a plug-in, an automation lane, a slot or scene.
+  `comments` lists it as `piece` with `read`, the command that reads exactly
+  that (`notes . #<clip> --ids …`, `fx . <track> show <n>`, `auto . <track>
+  …`). Change that piece and leave the rest; `diff . --comment <id>` says
+  what changed since the person wrote it (`heard`). `comment … --notes
+  #<clip>[:id,id]` or `--fx <n> --track <t>` points your own note at one.
 - **Choices:** `reply . <id> "<question>" --choice "<what>" --hint "<why>"
   … --recommend A`, each choice one short line without a letter or number
   (the app letters them).
@@ -43,8 +67,10 @@ headless on their Mac with one tool, this command line, and no web tools.
   `taste add … --on-request`, never downloaded.
 - **A command failed:** read its error, check the usage in `togeda help`, try
   again; tell the person only what still doesn't work.
-- `togeda agent-brief` prints these rules, this guide and every command: the
-  system prompt such an agent gets.
+- `togeda agent-brief` prints the system prompt such an agent gets: these
+  rules, how things are written and every command's usage. `togeda help
+  <command>` says what one does and its flags; `togeda guide <section>` reads
+  one part of this guide (`--sections` lists them).
 
 ## Before you start
 
@@ -56,11 +82,19 @@ headless on their Mac with one tool, this command line, and no web tools.
   work; your initial otherwise. Only use a picture you may use.
 - **Which project:** a project folder or its `.togeda`. The person's projects
   are in `~/Music/Togeda/<project name>/` (the folder the window keeps; File ›
-  Show in Finder). A new one: `pnpm togeda new <folder> --name "<name>"`; from
+  Show in Finder). A new one: `togeda new <folder> --name "<name>"`; from
   a template (its tracks, plug-ins and mix, no audio): `--from <project>`
   (`--sections` for its sections too).
 - **Look first:** `togeda info <project>` lists tracks (numbered), clips with
   their `#id`, sections. `togeda json <project>` gives the same as JSON.
+- **With the person in the window** (the project open in the Togeda app):
+  `togeda selection <project>` says what they have selected (tracks, a time
+  range, clips, notes, the playhead), so "make this busier" means those bars.
+  `togeda show <project> 17-25 [--track Bass] [--play]` selects bars in their
+  window, scrolls there and plays them: say "listen here" with it. `togeda
+  watch <project> --window` streams their edits, comments, play and stop and
+  selection as they happen. Your edits mark where you are in their window in
+  your color.
 
 ## How things are written
 
@@ -78,31 +112,45 @@ headless on their Mac with one tool, this command line, and no web tools.
 | Audio in | `import <p> drums.wav bass.wav` (a track each, bar 1) · `--track Bass --at 9` |
 | Tracks | `track <p> "Lead Vox"` · `return <p>` · `rename <p> Bass "Sub Bass"` · `delete <p> Bass` |
 | Mix | `mix <p> Bass --volume -4 --pan 0.2 --mute off` · `mix <p> main --volume -1` · sends: `return <p>`, then `send <p> Vocals A -12` (`--pre`, `off`; `send <p> Vocals` lists them) |
-| Clips | `move <p> '#id' --at 9 --track Keys` · `copy <p> '#id' --at 17` · `split <p> '#id' --at 5` · `gain <p> '#id' -3` · `fade <p> '#id' --in 0.01 --out 2` · `delete <p> '#id'` |
+| Clips | `move <p> '#id' --at 9 --track Keys` · `copy <p> '#id' --at 17` · `split <p> '#id' --at 5,9,13` · `split <p> Drums --hits` (at every hit; `--every 1/16` on the grid; `--from 9 --to 17`) · `hits <p> Drums` (where they are, to `--add`/`--remove` some) · `trim <p> '#id' --start 5 --end 9` (in or out) · `trim <p> '#id' --slip 12` (ms) · `heal <p> Drums` · `cut <p> Vox --from 9 --to 11 --close` · `normalize <p> '#id' --peak -1` · `reverse <p> '#id'` · `consolidate <p> Vox --from 9 --to 17` · `kit <p> Drums --hits` (a drum kit in AUSampler on a new MIDI track: hits named Kick/Snare/Hat… on GM keys, alike hits one pad at their own velocities, `--alike 1` a pad a hit; on a Mac it checks the kit against the audio: timing, level, null; `--every 1/16` chops in order; no flag: a named pad a clip) · `gain <p> '#id' -3` · `fade <p> '#id' --in 0.01 --out 2` · `delete <p> '#id'` |
 | Warp | `warp <p> '#id' on --bpm 92` (the clip follows the project's tempo) · `--mode repitch` · `--transpose -2` |
-| Plug-ins | `plugins eq` (what's on this Mac) · `fx <p> Vocals add "Pro-Q 3"` (reads its parameters) · `fx <p> Vocals show 1` (names and values) · `fx <p> Vocals presets 1 hall` · `fx <p> Vocals preset 1 "Large Hall"` (its own presets) · `fx <p> Vocals` (list) · `bypass 1 on` · `move 2 1` · `param 1 <id> 0.5` · `remove 1` |
+| Plug-ins | `plugins eq` (what's on this Mac) · `fx <p> Vocals add "Pro-Q 3"` (reads its parameters) · `fx <p> Vocals show 1` (names and values) · `fx <p> Vocals presets 1 hall` · `fx <p> Vocals preset 1 "Large Hall"` (its own presets) · `fx <p> Vocals` (list) · `bypass 1 on` · `move 2 1` · `param 1 threshold -16dB` (its units: dB, 4:1, ms, a word; or 0-1; prints what the plug-in shows) · `remove 1` |
 | Automation | `auto <p> Bass vol 1=0 9=-6 17=0` · `auto <p> Keys pan 1=-1 5=1` · `auto <p> Bass vol --clear --from 9 --to 17` · any plug-in parameter (0 to 1): `auto <p> Vocals "Pro-Q 3/Gain" 1=0.2 9=0.8` or `"1/gain"` · `auto <p> Bass` (every lane it has) · shapes over bars: `--shape duck --from 9 --to 17` (sidechain pump each beat, `--every 1/8`, `--depth 6`), `--shape ramp --start 0.1 --end 0.9` (a riser, a filter opening), `--shape sine --every 1/2 --low 0.2 --high 0.8` (also triangle, saw, square) |
-| Song | `tempo <p> 96` · `section <p> 9 Chorus` · `section <p> list` · `section <p> Chorus duplicate` · `section <p> 2 move --to end` (or `--to Verse`, a bar) · `section <p> Bridge copy --to 33` · `section <p> Intro delete` (every track's clips and automation go with it) · `history <p>` |
+| Song | `tempo <p> 96` · `tempo <p> 9=128 17=~90 --sig 13=7/8` (steps, a ramp into bar 17, a signature change; `tempo <p>` lists the map, `--clear`) · `time <p> insert --at 9 --bars 2` (or `--seconds 2.5`) · `time <p> delete --from 9 --to 11` (every track, comments too) · `comments <p> --mid notes.mid` (markers for Pro Tools' memory locations; `--csv` a spreadsheet) · `section <p> 9 Chorus` · `section <p> list` · `section <p> Chorus duplicate` · `section <p> 2 move --to end` (or `--to Verse`, a bar) · `section <p> Bridge copy --to 33` · `section <p> Intro delete` (every track's clips and automation go with it) · `section <p> 2 rename Drop` · `section <p> Tail remove` · `section <p> Logo at 5` (the marker only, the music stays) · `history <p>` |
+| Versions and alternatives | `version <p> "Before drums"` (a named version, kept in the .togeda) · `versions <p>` · `alt <p>` (the alternatives) · `alt <p> new "Darker cut"` · `alt <p> rename "Darker cut" "Dark"` · any command with `--alt "Darker cut"` works on that alternative (`--alt main` the Main) · `fold <p> "../Song v2" --dry` (a copy folded in as an alternative: run `--dry` first and show the person; then without it, the copy's folder goes to the Trash) |
+| Routing | `route <p> Bass --output Drums` (a group, a return or `main`; no flag says where it plays) · `group <p> Drums Kick,Snare` (a summing group; `--ungroup Drums`) · `vca <p> Band Drums,Bass` · `mix-group <p> Rhythm Kick,Bass` (linked volume, mute, solo; `--delete Rhythm`) · `tidy <p> [--dry]` (many similar tracks: one-shots into one AUSampler kit, the rest into closed groups by name, Whoosh A-D → Whooshes) · `kit <p> --tracks "UI Tap,UI Row" --name "UI Kit"` (MIDI tracks printed and cut at their notes into pads, sources kept inactive; `kit <p> "UI Kit" --pad Tap=-3`, `--mute Tap`, `--solo Row`, `--update`) · `commit <p> Vocals` (Commit Track: printed through its plug-ins onto "Vocals Committed", the original muted) · `fx <p> Drums rack 2 3 --name Glue`, then `fx <p> Drums macro Glue 1 0.4 --map 2/threshold --min 0.2 --max 0.8 --name Squash` (a rack's macro mapped and turned) |
+| Clip edits | `strip <p> Dialog --db -45` (Strip Silence; `--separate` cuts only) · `quantize-audio <p> Kick Snare --lead Kick --grid 1/16 --strength 80` (Beat Detective; `--warp` for warp markers; `--add 5.2.3 --remove 6.1.1` fixes hits, as `hits` lists them) · `fade <p> '#id' --in 0.01 --out 0.5 --shape slow` · `fade <p> Dialog --xf 10 --place center` (crossfades where clips meet) · `process <p> '#id' --like Vocals/2` (Render with Plug-in: a track's plug-in with its settings, as a Clip FX step) |
 | Mix help | `level <p> --target -20` (faders to a loudness per track) · `compare <p> ref.wav [ref2.wav…]` (next to references, averaged) · `compare <p> ref.wav --deep` (section by section, where full energy arrives, the drum pattern and swing, bass mono-ness and sidechain pumping, chord rhythm and progression, with commands to try) · `match <p> ref.wav` (an EQ on Main from the band differences: half of each gap, ±6 dB; Mac) · `ab <p> ref.wav [--from 9 --to 17]` (A/B clips at equal loudness for the person to hear) · `compare <p> --before` (did my last run help?) · `--with <backup or project>` |
 | Bounce | `bounce <p>` (mix to `Bounced Files/`) · `--from 9 --to 17` · `--track Bass` · `--stems` · `--dry` (without plug-ins) · `export <p> --m4a` (AAC 256 kbps, Mac) · `export <p> --dawproject` (for other DAWs) |
 | Many at once | `batch <p> -` with one command per line on stdin (no project in the lines): one save, one name, one Revert |
-| A reference as music | `music ref.wav` (tempo, key, chords by bar, sections A/B/A, each section's drum groove on a 16th grid with accents 1-9, drum fills, snare rolls and breaks by bar, swing, the energy map: loudness, brightness, width and low end per section with its builds and drops, bass and top line as notes, the top line's motifs and where they come back) · `--sections-to <p>` (its tempo and sections into the project) · `--build <p>` (a skeleton: tempo, sections, MIDI tracks Chords, Bass, Drums, Melody, to edit from) |
+| A reference as music | `music ref.wav` (tempo, key, chords by bar, sections A/B/A, each section's drum groove on a 16th grid with accents 1-9, drum fills, snare rolls and breaks by bar, swing, the energy map: loudness, brightness, width and low end per section with its builds and drops, bass and top line as notes, the top line's motifs and where they come back) · `--bars` (only tempo, bars, chords, sections and key: quicker on a first read) · `--sections-to <p>` (its tempo and sections into the project) · `--build <p>` (a skeleton: tempo, sections, MIDI tracks Chords, Bass, Drums, Melody, to edit from) |
 | The plan | `brief <p> "Like ref.wav: 124 BPM, Am F C G, 3 min"` · `brief <p> --add "Mood: dark"` · `brief <p>` (read it): the project's Notes, shared with the person |
-| Picture (Mac) | `picture film.mov --frames <dir>` (rate, start timecode, cuts, a still per shot: look at them) · `--to <p>` (each cut's bar) · `--attach` (the project's picture with its cut marks) · `--markers` (a section per shot) |
-| Plug-in sounds | `library map Omnisphere` (only when the person asks: maps its sounds, presets and readable library files, kept on this computer) · `library search dark pad` (names, folders, tags, descriptions) · `library` (what's mapped). Sounds marked "loads by name" load with `fx … preset`; the rest the person picks in the plug-in's own browser: suggest them by name. Spectrasonics (Omnisphere, Keyscape, Trilian) load directly: `library filters Omnisphere` (library, category, type, genre, mood, timbre, soundsource, author…) · `library find Omnisphere dark --category Strings --mood Dark,Tense` · `fx <p> Chords patch 1 "Bow Flow Strings"` or `patch 1 --category Strings --mood Dark [--list 20]` (`--part 1-8`) · `fx … fxrack 1 "Majestic Hall" --to master` (part, layer:a-d, aux:1-4, master) · `fx … effect 1 PRO-Verb --preset Ambience --slot 2 --set P0=0.3` (settings by number) |
-| Patterns | `patterns techno` (Togeda's electronic rules: house, techno, trance, garage, breakbeat, dnb, dubstep, trap, electro, each with -fill -build -drop -break; bass-offbeat/rolling/acid/sub/reese; pads, stabs, arp-up, arp-updown, gate) · `patterns sources` (what's here), `patterns fill groove-midi` once, then `patterns funk --fill` (Groove MIDI: 1,138 real drummers' takes, CC BY; `patterns fill e-gmd` adds E-GMD's kit variants; `patterns clean <source>` removes one; `patterns fill lean` keeps the distilled core (loops no rule makes, distinct fills) even after the full sets are cleaned, `patterns 909`) · `pattern <p> techno --bars 8 --at 9` (in the project's key; `--key Am`) · `pattern <p> techno --feel hiphop --amount 0.6` (a drummer's timing and accents on it) · `pattern <p> gmd-… --loop --bars 8` (a take's main loop, repeated; `patterns` shows one take per group of takes sharing a loop, `--all` every one) · `pattern <p> algo --style rock` (each drum's rule drawn as the style plays it, learned from the drummers' loops; electronic styles are Togeda's own rows) · `pattern <p> algo --kick e5+2 --snare e2+4 --hats a332` (rhythm algorithms per drum: Euclidean `e5`, additive `a332`, every-n `n3+1`, deep `d5`, `comp:kick`, cellular automata `ca30`, `turing:0.2`, a style's probability grid `grid:funk`, `markov` from the drummers' loops, or 16 steps `x...x...`; `--seed`) · credits go to the Notes and Credits.txt |
-| Song from scratch | `arrange <p> techno --key "F minor" [--melody]` (keeps the project's tempo and signature: `--bpm` for the genre's, `--sig 7/8`; `--bars 64` fits the form, `--form "intro 8, drop 16, break 4"` writes your own; `--steps 12` for a triplet grid; `--style techno+funk` mixes styles) (the genre's form as sections: drums with fills, builds, drops, breaks; a bass locked to the kick; chords; arps; house, techno, trance, garage, breakbeat, dnb, dubstep, trap, electro) · `arrange <p> --like Viatrium [--bars 64] [--bpm 92] [--seed 2]` (a whole draft inside a taste profile's ranges: form, energy, builds, a new chord loop, drums, bass, a new top line; statistics only, never a song's notes) · `vary <p> '#clip' --busier 0.3 --ghosts 0.5 --swing 0.58 --bar 8` (one bar different, ghost notes, accents, rotate) · `pattern <p> bass-on-kick` / `bass-in-gaps` (follows the Drums track) · `arp-euclid --hits 7` · `melody --seed 3` · `music ref.wav --drums-to <p>` (drums like the reference: the nearest real drummer loop) |
+| Picture (Mac) | `picture film.mov --frames <dir>` (rate, start timecode, cuts, a still per shot: look at them) · `--to <p>` (each cut's bar) · `--attach` (the project's picture with its cut marks) · `--markers` (a section per shot) · `conform <p> new-cut.mov` (compares the cuts frame by frame and moves clips, automation, sections and comments per shot; `--dry-run` only says what would move) |
+| Plug-in sounds | `library map Omnisphere` (only when the person asks: maps its sounds, presets and readable library files, kept on this computer) · `library search dark pad` (names, folders, tags, descriptions) · `library` (what's mapped). Sounds marked "loads by name" load with `fx … preset`; the rest the person picks in the plug-in's own browser: suggest them by name. Spectrasonics (Omnisphere, Keyscape, Trilian) load directly: `library filters Omnisphere` (library, category, type, genre, mood, timbre, soundsource, author…) · `library find Omnisphere dark --category Strings --mood Dark,Tense` · `fx <p> Chords patch 1 "Bow Flow Strings"` or `patch 1 --category Strings --mood Dark [--list 20]` (`--part 1-8`) · `fx … fxrack 1 "Majestic Hall" --to master` (part, layer:a-d, aux:1-4, master) · `fx … effect 1 PRO-Verb --preset Ambience --slot 2 --set P0=0.3` (settings by number) · `fx <p> Chords patch 1 --like Viatrium [--role pad] [--list 10]` (by the profile's vibe words; `taste check` prints the vibe) · `library sounds Omnisphere clean dark pad slow` or `punchy kick` (the sound map: `library sound-map`, `--long`, `--extra`; milliseconds, no rendering) |
+| Material | `patterns sources` · `patterns fill groove-midi` once, then `patterns funk --fill` (real drummers' takes and fills, CC BY; `patterns fill e-gmd` adds kit variants; `patterns fill lean` keeps every distinct loop and fill after the full sets are cleaned) · `pattern <p> gmd-… --loop --bars 8 --at 9` (a take's main loop; onto the project's own Kick/Snare/Hat tracks when it has them) · `--feel hiphop --amount 0.6` (a drummer's timing and accents) · `groove <p> save "my keys" --tracks Rhodes --bars 12-15`, then `pattern <p2> "my keys"` (follows the plan's chords) or `--feel "my keys"` · credits go to the Notes and Credits.txt |
+| Compose | You write the music: Togeda has no generators. `score <p> --file score.json` renders parts with bar patterns (`root`, `fifth`, `chord` voiced by name), notes on the film's cue names or seconds, swing and velocity per part, `group: "Rain"` per part (a closed group; at 8+ tracks it groups by name by itself, `--no-tidy` doesn't), rests, and helpers inside (`vary` ghosts so bars never repeat exactly, `feel`, `generate` a drummer's fill or a saved part): example docs/dev/examples/labit-score.json · `vary <p> '#clip' --ghosts 0.5 --bar 8` on any clip · `check <p> --against <reference project>` (density per part and section, swing, register, repeats, changes at the plan's bars) |
+| Video (Mac draws) | The picture as a cut list you edit like code: `video <p> add film.mov --in 2 --out 6 [--xf 0.5]` · `video <p> title "Words" --from "bar 5" --to 8 size=0.07 box='"#000a"' anim='{"by":"word","in":"rise"}'` · `video <p> layer shape|box|image|adjust key=value…` · `video <p> key <layer> t=0 opacity=0` · `video <p> env --mix bounce.wav` then `follow <layer> scale low 0.2` · look, don't render: `frames --at 2,bar 9`, `sheet`, `strip 3 5`, `describe 4.2` · `check` (black, flash, text off frame or unreadable, cuts off the beat) · `diff` · `export` (once, keeps each stretch) · raw footage: `video <p> shots` (each shot's in/out, a still, brightness, still or moving) · to the music: `grid --by beat`, `snap --to beat|bar|cue`, `fit <shot> "bar 5" "bar 9" [--stretch]`, times like `cue hit` · a person's pin on the frame: `comments` lists what's `under` it, `video <p> spot <t> x,y` · `togeda schema video` for every field |
+| Score plan | Decide first, then write: `score <p> --chords "1=Fmaj9 3=Bbmaj9 4=Am7 5=Gsus4" --energy "1=2 3=4 7-8=build 9=8 12=9 22=2" --cues 4.25s=land,16.25s=wide` (or `--cues picture`; `--cue-track` shows them; a score file fills it too) · `check <p> [--mix bounce.wav]` (chords, a hit within 30 ms of each cue, each section's energy and its direction at the changes, notes a bar per part, repeats) |
+| Scenes | `scene <p> from-sections` (a scene per section, as Make Scenes from Sections) · `scene <p> add "Drop B"` · `scene <p> "Drop B" --track Bass --clip '#id'` (a copy in the slot; `--clear`) · `scene <p> list` · `scene <p> "Drop B" --to-arrangement --at 9` (commit the variant the person picked) · MIDI clips on MIDI tracks, audio on audio |
+| Sound options | When a sound is a matter of taste, offer a few instead of picking one or making copies: `offer <p> '#Hat Loop' a.wav b.wav freesound:412233 --why "drier" --why "more air"` (other audio for a clip: same place, length, fades; played as loud as the original) · `offer <p> "Drums Kit/Snare" s1.wav s2.wav` (a kit's pad) · `offer <p> Keys/Omnisphere --patch "Warm Rhodes" --patch "Felt Keys"` (a plug-in: `--preset`, `--state <file>`, `--now`) · `--cut take.wav@12.5-14.5` · `--bars 17-24` (where to listen) · `--list` · `--keep 2` (only when the person asked) · `--replace` · `--clear`. Up to 8 a place. Nothing heard changes: the person steps through them with ‹ › while playing and keeps one. Say what you offered in one line |
+| Song from scratch | `brief` the plan, `score <p> --chords … --energy … --cues …`, then write `score.json` part by part and `score <p> --file score.json`; `listen`, `check --against` a reference project, fix, render again · `music ref.wav --drums-to <p>` (drums like the reference: the nearest real drummer loop, else its own rows) |
 | Freesound | `library freesound warm pad --key Am --bpm 124 --loop` (Creative Commons sounds online: each with its license; `--cc0` for no-credit ones) · `--import <p> --pick 2` (into the project at its tempo and key; the credit goes into the Notes and Credits.txt). Tell the person when a sound is NC (not for commercial use) |
 | Listen first | `listen <p>` (`--stock` too: audio that all but matches a library sound) (the song as a listener hears it, a line per 8 bars, `--every 4`: what comes in and goes out, lifts and drops, something new, nothing new for 16 bars; then monotony (still runs, exact copies, parts repeated note for note) and what happens at each section change: a fill, a riser, a gap, an impact, a reverse, or nothing) · `listen ref.wav` (a file the same way). Read it before judging a song or an edit |
 | Taste | `taste add "<label or album>" ~/Music/Album/ ref.wav` (links like `https://youtu.be/…` or a Bandcamp album only when the person asked for them: add `--on-request`; they play through the sites' own players, hidden and muted, whole tracks, 5 at once) (a profile: each song's form, energy, groove, monotony and transitions, with their ranges; links are played by hidden muted players, whole tracks at 1x, each once, 50 a day per site) · `taste list` · `taste show <name>` · `taste check <p> <name>` or `compare <p> --taste <name>` (where yours falls outside their range, in words, with commands to try) · `taste learn` (what the person keeps and reverts, in words; from 10 decisions) · `taste rank <p> <comment id>` (rank your takes by it before they hear them; or `'#clip' --a … --b …`, or other versions of the project) · `taste decide <p> keep|revert` (the person's call from a terminal) |
 | Find similar | `similar ref.wav` (the closest files in your sound places, ~/Music and Freesound downloads by timbre, rhythm and harmony; `--in <folder>`, `--by timbre|rhythm|harmony`) · `similar <p>` (references closest to your mix) · `sounds kick --like ref.wav` (search results, closest first). First run reads every file (about 2,000 in 16 s), then it's cached |
-| Find sounds | `sounds kick 808` (your Places, ~/Music, ~/Splice) · `--bpm 124 --key Am --max 8` · `--tempo` (measure it) · `--import <p> --pick 1,3 --at 9` (loops follow the project's tempo, and its key when Project Settings has a scale (`scale <p> "E minor"`); `--no-warp`, `--no-key` keep them as they are) |
+| Find sounds | `sounds kick 808` (your Places, ~/Music, ~/Splice) · `--bpm 124 --key Am --max 8` · `--tempo` (as heard: the name's tempo only when the audio doesn't say) · `--import <p> --pick 1,3 --at 9` (loops follow the project's tempo and key as heard, not as named, and say when the name was wrong; the key when Project Settings has a scale (`scale <p> "E minor"`); `--no-warp`, `--no-key` keep them as they are) |
+| Loops from recordings | `loop jam.wav` (a long recording's 1-16 bar loops, best seam first: beat 1 by where chords and kicks change, bar lines moved onto the hits, seams lined up; tail cut or carried in, level, tone, chord, click, drift, repeats; `--beats 3` for 3/4) · `loop --in recs --save Loops` (every take's best loops as seamless WAVs named with bars, BPM and key, then `sounds --in Loops`) · `loop jam.wav --import <p> --pick 2` · `loop <p> '#id'` and `loop <p> '#id' --pick 1 [--times 4 \| --to 33] [--xf 15] [--track …] [--at …]` (the loop as a clip on its own track, warped to exactly its bars with a marker on each bar line, repeats crossfaded from the audio before it; `--wrap` lets a ringing tail play on over each seam). Use this, not split and copy by hand, for any loop cut from a take |
 | Look back | `diff <p>` (what the last run changed) · `--runs 3` · `--since 10m` · `history <p>` |
 | Follow the person | `watch <p>` (their edits and other agents' as they happen) · `watch <p> --once --timeout 600` (wait for their next edit) |
 
 Every command takes `--dry-run` (says what it would change, saves nothing)
 and `--json` (one answer: `{ok, command, result, changes}`, or
-`{ok: false, error}`).
+`{ok: false, error, code}`). Branch on the code, never the words: `usage` (exit
+2), `not_found` (3), `locked` (4: bars locked in the Plan row, nothing saved;
+work around them), `busy` (5: try again shortly), `failed` (1). `togeda schema
+plan` and `togeda schema error` give the JSON Schema of those answers. Each
+section in `plan` has a `phase` from the tension: build, peak, lift, fall, low
+or steady.
 
 MIDI tracks, notes and comments come with the piano roll (`togeda help`
 lists them once they're in).
@@ -118,6 +166,15 @@ of the mix. With plug-ins on, the mix's numbers are from the printed bounce.
 Read it before and after a change. `analyze` also gives ten octave bands
 (dB against the whole), dynamics (peak-to-loudness, crest, punch, transients
 a second), and the tempo and key it hears.
+
+**One plug-in's effect:** `togeda analyze <p> --at Vocals/2` (a track and a
+plug-in by number or name, `main/1` for Main's) prints the track's audio
+through its chain up to that plug-in, then with it (the ones after it left
+out), and says in words what it did here: loudness, peak, crest, low/mid/
+high, the bands it lifts or cuts against the rest, width.
+**What your run changed:** `togeda analyze <p> --vs` compares the mix now
+with the mix before your last run (`--vs 3` runs, `--vs 10m`, or a backup
+`.togeda`), in the same words, per section and track, with the edits.
 
 `togeda compare` puts all of that next to references (or the project before
 your last run, `--before`), says what differs in words, how Spotify, Apple
@@ -141,8 +198,7 @@ Or bounce and read the numbers:
 
 With plug-ins on, `bounce` prints them through Togeda's plug-in host (your
 AU, VST3 and CLAP), exactly as the app's Export, Tail Until Silent included:
-well under a second for a few chains. `--dry` leaves them out; `--app` has
-the Togeda app print them instead (slower).
+well under a second for a few chains. `--dry` leaves them out.
 
 ## Making something like a reference
 
@@ -159,11 +215,34 @@ the Togeda app print them instead (slower).
 
 ## Many commands, fast
 
+- **A piece is a few calls, not dozens.** Notes and sounds are just MIDI and presets: write the
+  whole thing first (one `score.json` with every part, plus one `batch` file for the tracks, patches,
+  levels and automation), apply it with `score <p> --file` and one `batch`, then bounce the mix once.
+  Don't build it command by command with thinking in between: a short spot should take about a
+  minute, a few versions a few minutes (Leo 2026-12-02, "should be lighting fast").
 - `togeda batch <p> -` reads lines of commands and saves once: use it for any
   run of more than a few edits.
 - `togeda serve` keeps projects open; send each command as a JSON array:
-  `curl -s 127.0.0.1:47870 -d '["mix","<p>","Bass","--volume","-4","--agent","Claude"]'`
-  (about 2 ms an edit).
+  `curl -s 127.0.0.1:47870 -H "X-Togeda-Key: $(python3 -c 'import json,os;print(json.load(open(os.path.expanduser("~/.togeda/serve.json")))["key"])')" -d '["mix","<p>","Bass","--volume","-4","--agent","Claude"]'`
+  (about 2 ms an edit). Your first `togeda` command starts one by itself in the
+  background, so plain `togeda …` commands go through it after that, and it loads a
+  project's plug-ins as soon as it first opens the project (`togeda warm <p>` does it now).
+- With Omnisphere (or another Spectrasonics plug-in), only one plug-in host runs
+  on this computer at a time: a bounce may say "waiting for the plug-in host". Let it wait.
+
+## Omnisphere
+
+- **Always the AU.** `fx <p> <track> add Omnisphere` adds the AU (patch, fxrack, effect and omni change an
+  AU's saved settings; on a VST3 they fail). Never add it as "Omnisphere VST3".
+- **Read the map, don't audition.** Its patches are already measured on this Mac (~/.togeda/libraries):
+  pick with `library sounds Omnisphere <words>` (the sound map: low end, brightness, attack, length in
+  numbers), `fx … patch 1 --map "<words>"`, `--like <profile>` or `library find` filters, and read the
+  numbers before you load one. Don't render patches or settings to compare them; render once, the mix,
+  when the parts are written.
+- **Its own controls.** Shape the sound inside Omnisphere: `fx … omni 1 show`, `omni 1 set "Layer A >
+  Filter Cutoff" 0.4`, its effects (`fx … effect`, `fxrack`, `library fx-vibes`) and, for a move over time,
+  `fx … omni 1 link` then `auto` on the linked lane. Don't add another plug-in to do what Omnisphere does.
+- Drums too, when the person asks for Omnisphere: its percussion patches, a track per sound.
 
 ## Be careful
 
