@@ -5,16 +5,22 @@
 
 - adler2 2.0.1: 0BSD OR MIT OR Apache-2.0
 - ahash 0.8.12: MIT OR Apache-2.0
+- aho-corasick 1.1.3: Unlicense OR MIT
 - anyhow 1.0.104: MIT OR Apache-2.0
 - append-only-bytes 0.1.12: MIT
 - arbitrary 1.4.2: MIT OR Apache-2.0
 - archery 1.2.3: MIT
 - arrayvec 0.7.6: MIT OR Apache-2.0
 - arref 0.1.0: MIT
+- atomic-waker 1.1.2: Apache-2.0 OR MIT
+- base64 0.22.1: MIT OR Apache-2.0
+- base64 0.23.1: MIT OR Apache-2.0
+- bitflags 2.13.2: MIT OR Apache-2.0
 - block-buffer 0.10.4: MIT OR Apache-2.0
 - bumpalo 3.20.3: MIT OR Apache-2.0
 - bytemuck 1.24.0: Zlib OR Apache-2.0 OR MIT
 - byteorder 1.5.0: Unlicense OR MIT
+- byteorder-lite 0.1.0: Unlicense OR MIT
 - bytes 1.12.1: MIT
 - cfg-if 1.0.4: MIT OR Apache-2.0
 - cobs 0.3.0: MIT OR Apache-2.0
@@ -23,13 +29,21 @@
 - crypto-common 0.1.6: MIT OR Apache-2.0
 - darling 0.20.11: MIT
 - darling_core 0.20.11: MIT
+- data-encoding 2.11.1: MIT
 - diff 0.1.13: MIT OR Apache-2.0
 - digest 0.10.7: MIT OR Apache-2.0
 - either 1.15.0: MIT OR Apache-2.0
 - ensure-cov 0.1.0: MIT OR Apache-2.0
 - equivalent 1.0.2: Apache-2.0 OR MIT
+- fdeflate 0.3.7: MIT OR Apache-2.0
 - flate2 1.1.8: MIT OR Apache-2.0
 - fnv 1.0.7: Apache-2.0 / MIT
+- form_urlencoded 1.2.2: MIT OR Apache-2.0
+- futures-channel 0.3.34: MIT OR Apache-2.0
+- futures-core 0.3.34: MIT OR Apache-2.0
+- futures-sink 0.3.34: MIT OR Apache-2.0
+- futures-task 0.3.34: MIT OR Apache-2.0
+- futures-util 0.3.34: MIT OR Apache-2.0
 - generic-array 0.14.7: MIT
 - generic-btree 0.10.8: MIT
 - getrandom 0.2.16: MIT OR Apache-2.0
@@ -43,16 +57,37 @@
 - heapless 0.9.2: MIT OR Apache-2.0
 - heck 0.4.1: MIT OR Apache-2.0
 - heck 0.5.0: MIT OR Apache-2.0
+- hex 0.4.3: MIT OR Apache-2.0
+- hmac 0.12.1: MIT OR Apache-2.0
+- http 1.3.1: MIT OR Apache-2.0
+- http-body 1.0.1: MIT
+- http-body-util 0.1.5: MIT
+- httparse 1.10.1: MIT OR Apache-2.0
+- hyper 1.13.0: MIT
+- hyper-rustls 0.27.10: Apache-2.0 OR ISC OR MIT
+- hyper-util 0.1.21: MIT
+- icu_collections 2.3.0: Unicode-3.0
+- icu_locale_core 2.3.0: Unicode-3.0
+- icu_normalizer 2.3.0: Unicode-3.0
+- icu_normalizer_data 2.3.0: Unicode-3.0
+- icu_properties 2.3.0: Unicode-3.0
+- icu_properties_data 2.3.0: Unicode-3.0
+- icu_provider 2.3.0: Unicode-3.0
 - ident_case 1.0.1: MIT/Apache-2.0
+- idna 1.1.0: MIT OR Apache-2.0
+- idna_adapter 1.2.1: Apache-2.0 OR MIT
+- image 0.25.10: MIT OR Apache-2.0
 - imbl 7.0.2: MPL-2.0+
 - imbl-sized-chunks 0.2.0: MPL-2.0+
 - indexmap 2.14.2: Apache-2.0 OR MIT
+- ipnet 2.12.3: MIT OR Apache-2.0
 - itertools 0.11.0: MIT OR Apache-2.0
 - itertools 0.12.1: MIT OR Apache-2.0
 - itoa 1.0.18: MIT OR Apache-2.0
 - leb128 0.2.7: MIT OR Apache-2.0
 - libc 0.2.186: MIT OR Apache-2.0
 - libmimalloc-sys 0.1.49: MIT
+- litemap 0.8.0: Unicode-3.0
 - lock_api 0.4.14: MIT OR Apache-2.0
 - log 0.4.29: MIT OR Apache-2.0
 - loro 1.19.1: MIT
@@ -68,6 +103,8 @@
 - memchr 2.8.3: Unlicense OR MIT
 - mimalloc 0.1.52: MIT
 - miniz_oxide 0.8.9: MIT OR Zlib OR Apache-2.0
+- mio 1.2.4: MIT
+- moxcms 0.8.1: BSD-3-Clause OR Apache-2.0
 - nonmax 0.5.5: MIT OR Apache-2.0
 - num 0.4.3: MIT OR Apache-2.0
 - num-bigint 0.4.8: MIT OR Apache-2.0
@@ -79,45 +116,97 @@
 - once_cell 1.21.4: MIT OR Apache-2.0
 - parking_lot 0.12.5: MIT OR Apache-2.0
 - parking_lot_core 0.9.12: MIT OR Apache-2.0
+- percent-encoding 2.3.2: MIT OR Apache-2.0
 - pin-project-lite 0.2.16: Apache-2.0 OR MIT
+- png 0.18.0: MIT OR Apache-2.0
 - postcard 1.2.0: MIT OR Apache-2.0
+- potential_utf 0.1.3: Unicode-3.0
 - ppv-lite86 0.2.21: MIT OR Apache-2.0
 - pretty_assertions 1.4.1: MIT OR Apache-2.0
 - proc-macro2 1.0.107: MIT OR Apache-2.0
+- pxfm 0.1.25: BSD-3-Clause OR Apache-2.0
 - quick_cache 0.6.24: MIT
 - quote 1.0.47: MIT OR Apache-2.0
 - rand 0.8.6: MIT OR Apache-2.0
+- rand 0.9.4: MIT OR Apache-2.0
 - rand_chacha 0.3.1: MIT OR Apache-2.0
+- rand_chacha 0.9.0: MIT OR Apache-2.0
 - rand_core 0.6.4: MIT OR Apache-2.0
 - rand_core 0.9.3: MIT OR Apache-2.0
 - rand_xoshiro 0.7.0: MIT OR Apache-2.0
+- regex 1.12.3: MIT OR Apache-2.0
+- regex-automata 0.4.18: MIT OR Apache-2.0
+- regex-syntax 0.8.11: MIT OR Apache-2.0
+- reqwest 0.12.28: MIT OR Apache-2.0
+- ring 0.17.14: Apache-2.0 AND ISC
+- roxmltree 0.21.2: MIT OR Apache-2.0
 - rustc-hash 2.1.3: Apache-2.0 OR MIT
+- rustls 0.23.46: Apache-2.0 OR ISC OR MIT
+- rustls-pki-types 1.16.0: MIT OR Apache-2.0
+- rustls-webpki 0.103.17: ISC
+- ryu 1.0.23: Apache-2.0 OR BSL-1.0
 - safe_arch 0.7.4: Zlib OR Apache-2.0 OR MIT
 - scopeguard 1.2.0: MIT OR Apache-2.0
 - serde 1.0.229: MIT OR Apache-2.0
 - serde_columnar 0.3.14: MIT OR Apache-2.0
 - serde_core 1.0.229: MIT OR Apache-2.0
 - serde_json 1.0.154: MIT OR Apache-2.0
+- serde_spanned 0.6.9: MIT OR Apache-2.0
+- serde_urlencoded 0.7.1: MIT/Apache-2.0
+- sha1 0.10.7: MIT OR Apache-2.0
 - sha2 0.10.9: MIT OR Apache-2.0
 - simd-adler32 0.3.7: MIT
+- slab 0.4.11: MIT
 - smallvec 1.16.1: MIT OR Apache-2.0
+- socket2 0.6.5: MIT OR Apache-2.0
 - stable_deref_trait 1.2.1: MIT OR Apache-2.0
 - strsim 0.11.1: MIT
+- subtle 2.6.1: BSD-3-Clause
 - syn 1.0.109: MIT OR Apache-2.0
 - syn 2.0.117: MIT OR Apache-2.0
 - syn 3.0.3: MIT OR Apache-2.0
+- sync_wrapper 1.0.2: Apache-2.0
+- synstructure 0.13.2: MIT
 - thiserror 1.0.69: MIT OR Apache-2.0
 - thiserror 2.0.21: MIT OR Apache-2.0
 - thread_local 1.1.10: MIT OR Apache-2.0
+- tinystr 0.8.4: Unicode-3.0
+- tokio 1.54.1: MIT
+- tokio-rustls 0.26.6: MIT OR Apache-2.0
+- tokio-tungstenite 0.29.0: MIT
+- toml 0.8.23: MIT OR Apache-2.0
+- toml_datetime 0.6.11: MIT OR Apache-2.0
+- toml_edit 0.22.27: MIT OR Apache-2.0
+- toml_write 0.1.2: MIT OR Apache-2.0
+- tower 0.5.3: MIT
+- tower-http 0.6.11: MIT
+- tower-layer 0.3.3: MIT
+- tower-service 0.3.3: MIT
 - tracing 0.1.44: MIT
 - tracing-core 0.1.36: MIT
+- try-lock 0.2.5: MIT
+- tungstenite 0.29.0: MIT OR Apache-2.0
 - twox-hash 2.1.5: MIT
 - typenum 1.20.1: MIT OR Apache-2.0
 - unicode-ident 1.0.24: (MIT OR Apache-2.0) AND Unicode-3.0
+- untrusted 0.9.0: ISC
+- url 2.5.8: MIT OR Apache-2.0
+- utf8_iter 1.0.4: Apache-2.0 OR MIT
+- want 0.3.2: MIT
+- webpki-roots 1.0.12: CDLA-Permissive-2.0
 - wide 0.7.33: Zlib OR Apache-2.0 OR MIT
+- winnow 0.7.13: MIT
+- writeable 0.6.4: Unicode-3.0
 - xxhash-rust 0.8.21: BSL-1.0
 - yansi 1.0.1: MIT OR Apache-2.0
+- yoke 0.8.3: Unicode-3.0
 - zerocopy 0.8.27: BSD-2-Clause OR Apache-2.0 OR MIT
+- zerofrom 0.1.6: Unicode-3.0
+- zeroize 1.9.2: Apache-2.0 OR MIT
+- zerotrie 0.2.5: Unicode-3.0
+- zerovec 0.11.8: Unicode-3.0
 - zip 2.6.1: MIT
 - zmij 1.0.23: MIT
 - zopfli 0.8.3: Apache-2.0
+- zune-core 0.5.1: MIT OR Apache-2.0 OR Zlib
+- zune-jpeg 0.5.15: MIT OR Apache-2.0 OR Zlib

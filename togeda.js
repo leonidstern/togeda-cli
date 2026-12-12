@@ -5,7 +5,7 @@ const { spawnSync } = require("node:child_process");
 const name = "@leonidstern/togeda-" + process.platform + "-" + process.arch;
 let exe;
 try { exe = require.resolve(name + "/bin/togeda"); } catch {
-  process.stderr.write("togeda: no build for this computer (" + process.platform + " " + process.arch + "). It runs on Macs with Apple Silicon and on Linux x64 and arm64; if this is one, install again without --no-optional (it needs " + name + ").\n");
+  process.stderr.write("togeda: no build for this computer (" + process.platform + " " + process.arch + "). It runs on Macs with Apple Silicon and on Linux x64; if this is one, install again without --no-optional (it needs " + name + ").\n");
   process.exit(1);
 }
 const r = spawnSync(exe, process.argv.slice(2), { stdio: "inherit" });
